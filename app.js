@@ -114,6 +114,12 @@ function formatValue(value, isPercent) {
   return isPercent ? percent.format(value) : dollars.format(value);
 }
 
+function importNotice(fileName, colleges) {
+  const count = colleges.length.toLocaleString('en-US');
+  const sampleLabel = colleges.every((college) => college.id.startsWith('sample-')) ? ' Fictional sample data.' : '';
+  return `${fileName} loaded. ${count} institutions.${sampleLabel}`;
+}
+
 function startBrowser() {
   const get = (id) => document.getElementById(id);
   const sides = ['a', 'b'].map((side) => ({
@@ -179,6 +185,14 @@ function startBrowser() {
     });
   }
 
+  get('swap-colleges').addEventListener('click', () => {
+    const [left, right] = sides;
+    [left.id, right.id] = [right.id, left.id];
+    [left.filter.value, right.filter.value] = [right.filter.value, left.filter.value];
+    sides.forEach(showChoices);
+    drawComparison();
+  });
+
   const fileInput = get('csv-file');
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files[0];
@@ -191,7 +205,7 @@ function startBrowser() {
       const contents = await file.text();
       if (version !== importVersion) return;
       const records = loadScorecard(contents);
-      replaceData(records, `${file.name} loaded. ${records.length.toLocaleString('en-US')} institutions.`);
+      replaceData(records, importNotice(file.name, records));
     } catch (error) {
       if (version === importVersion) status.textContent = `${error.message} Showing the previous dataset.`;
     }
@@ -204,5 +218,5 @@ function startBrowser() {
   resetSample();
 }
 
-if (typeof module !== 'undefined') module.exports = { loadScorecard, formatChange, formatValue };
+if (typeof module !== 'undefined') module.exports = { loadScorecard, formatChange, formatValue, importNotice, sample };
 if (typeof document !== 'undefined') startBrowser();
