@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare costs and outcomes for two colleges using a local College Scorecard CSV.">
+  <title>College Scorecard Compare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>College Scorecard Compare</h1>
+      <p class="intro">See how two colleges compare on cost, completion, earnings, and debt.</p>
+    </header>
+
+    <section class="source panel" aria-labelledby="data-title">
+      <div>
+        <h2 id="data-title">Data source</h2>
+        <p id="data-status" role="status">Sample mode. The school names and values are fictional.</p>
+      </div>
+      <div class="actions">
+        <label class="upload">Open a Scorecard CSV<input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-help"></label>
+        <button type="button" id="reset-sample">Use sample</button>
+      </div>
+      <p id="csv-help" class="help">Use an institution-level CSV. Your file stays in this browser.</p>
+    </section>
+
+    <section aria-labelledby="compare-title">
+      <h2 id="compare-title">Choose two colleges</h2>
+      <div class="pickers">
+        <div class="picker panel">
+          <label for="filter-a">Find College A</label>
+          <input type="search" id="filter-a" placeholder="Name, state, or ID">
+          <label for="college-a">College A</label>
+          <select id="college-a"></select>
+          <p class="help" id="count-a" role="status"></p>
+        </div>
+        <div class="picker panel">
+          <label for="filter-b">Find College B</label>
+          <input type="search" id="filter-b" placeholder="Name, state, or ID">
+          <label for="college-b">College B</label>
+          <select id="college-b"></select>
+          <p class="help" id="count-b" role="status"></p>
+        </div>
+      </div>
+      <p id="selection-status" role="status" class="help"></p>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Compare costs and outcomes</h2>
+      <p class="help">The difference column shows College B minus College A.</p>
+      <div class="table-wrap panel" role="region" aria-label="College comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" id="name-a">College A</th><th scope="col" id="name-b">College B</th><th scope="col">Difference</th></tr>
+          </thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <p class="help">Measures describe different groups of students and time periods. Historical differences do not predict an individual outcome.</p>
+    </section>
+
+    <footer>
+      <a href="https://collegescorecard.ed.gov/data/data-documentation/">College Scorecard documentation</a>
+      <a href="https://github.com/AlthanN/College-ROI-Explorer">Original team project</a>
+    </footer>
+    <noscript><p>This comparison needs JavaScript to read and display a CSV in your browser.</p></noscript>
+  </main>
+</body>
+</html>
