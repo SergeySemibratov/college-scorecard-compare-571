@@ -24,11 +24,14 @@
         <label class="upload">Open a Scorecard CSV<input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-help"></label>
         <button type="button" id="reset-sample">Use sample</button>
       </div>
-      <p id="csv-help" class="help">Use an institution-level CSV. Your file stays in this browser.</p>
+      <p id="csv-help" class="help">Use an institution-level CSV. Your file stays in this browser. <a href="scorecard-sample.csv" download>Download the fictional sample CSV</a>.</p>
     </section>
 
     <section aria-labelledby="compare-title">
-      <h2 id="compare-title">Choose two colleges</h2>
+      <div class="section-heading">
+        <h2 id="compare-title">Choose two colleges</h2>
+        <button type="button" id="swap-colleges">Swap colleges</button>
+      </div>
       <div class="pickers">
         <div class="picker panel">
           <label for="filter-a">Find College A</label>

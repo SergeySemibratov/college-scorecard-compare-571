@@ -23,6 +23,8 @@ h2 { font-size: 1.16rem; line-height: 1.3; margin-bottom: .75rem; }
 .source h2 { margin-bottom: .25rem; }
 .source p, .picker p { margin-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-bottom: .65rem; }
+.section-heading h2 { margin-bottom: 0; }
 .upload, button { position: relative; padding: .58rem .85rem; border-radius: .4rem; cursor: pointer; font: inherit; }
 .upload { background: var(--accent); color: white; border: 1px solid var(--accent); }
 .upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }

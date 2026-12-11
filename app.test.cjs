@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const test = require('node:test');
-const { loadScorecard, formatChange, formatValue } = require('./app.js');
+const { loadScorecard, formatChange, formatValue, importNotice, sample } = require('./app.js');
 
 const headers = 'UNITID,INSTNM,STABBR,CONTROL,NPT4_PUB,NPT4_PRIV,C150_4,MD_EARN_WNE_P10,GRAD_DEBT_MDN';
 const publicSchool = '101,"A College, ""North""",MA,1,12000,,0.66,53600,PrivacySuppressed';
@@ -32,4 +34,13 @@ test('rejects wrong files, duplicate IDs, and malformed rows', () => {
   assert.throws(() => loadScorecard(`${headers}\n${publicSchool}\n${publicSchool}`), /repeated institution IDs/);
   assert.throws(() => loadScorecard(`${headers}\n${publicSchool}\n102,"unfinished`), /inside a quoted field/);
   assert.throws(() => loadScorecard(`${headers}\n${publicSchool}\n102,Incomplete`), /different number/);
+});
+
+test('imports the downloadable sample with the built-in values and a fictional label', () => {
+  const filename = 'scorecard-sample.csv';
+  const records = loadScorecard(readFileSync(join(__dirname, filename), 'utf8'));
+  const byId = (a, b) => a.id.localeCompare(b.id);
+  assert.deepEqual(records.slice().sort(byId), sample.slice().sort(byId));
+  assert.match(importNotice(filename, records), /3 institutions\. Fictional sample data\./);
+  assert.doesNotMatch(importNotice('other.csv', loadScorecard(fixture)), /fictional/i);
 });
